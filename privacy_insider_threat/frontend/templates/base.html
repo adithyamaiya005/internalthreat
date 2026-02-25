@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ title }} - Sentinel AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo"><i class="fas fa-shield-alt"></i> SENTINEL AI</div>
+  <div class="nav-links">
+    <a href="/dashboard"><i class="fas fa-chart-line"></i> Dashboard</a>
+    <a href="/activity"><i class="fas fa-plus-circle"></i> Submit</a>
+    <a href="/alerts"><i class="fas fa-bell"></i> Alerts</a>
+    
+    <a href="/logout" style="color: #dc2626;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    
+    <a class="toggle-btn" onclick="toggleTheme()"><i class="fas fa-moon"></i></a>
+  </div>
+</nav>
+
+<div class="container">
+  {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/static/js/charts.js" defer></script>
+</head>
+<body>
+
+<header><h2>Dashboard</h2></header>
+
+<div class="summary">
+<div class="summary-card high">🔴 High<br>{{ high }}</div>
+<div class="summary-card medium">🟠 Medium<br>{{ medium }}</div>
+<div class="summary-card low">🟢 Low<br>{{ low }}</div>
+</div>
+
+<p class="insight">{{ insight }}</p>
+
+<canvas id="riskChart"
+data-high="{{ high }}"
+data-medium="{{ medium }}"
+data-low="{{ low }}">
+</canvas>
+
+<div class="card">
+<table>
+<tr>
+<th>User</th><th>Login</th><th>Files</th><th>Device</th><th>Risk</th>
+</tr>
+{% for r in data %}
+<tr>
+<td>{{ r[0] }}</td>
+<td>{{ r[1] }}</td>
+<td>{{ r[2] }}</td>
+<td>{{ r[3] }}</td>
+<td><span class="badge {{ r[4] }}">{{ r[4] }}</span></td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+</body>
+</html>

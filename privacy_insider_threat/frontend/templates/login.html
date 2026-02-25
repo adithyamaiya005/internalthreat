@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Sentinel AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+    
+    <style>
+        /* Center the login card */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            position: relative; /* Needed for absolute positioning of toggle */
+        }
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .flash-msg {
+            background: rgba(220, 38, 38, 0.2);
+            color: #dc2626;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(220, 38, 38, 0.3);
+        }
+        /* Floating Dark Mode Toggle */
+        .login-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text);
+            padding: 10px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        .login-toggle:hover {
+            background: rgba(0,0,0,0.05);
+            transform: scale(1.1);
+        }
+        body.dark .login-toggle:hover {
+            background: rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<a class="login-toggle" onclick="toggleTheme()">
+    <i class="fas fa-moon"></i>
+</a>
+
+<div class="card login-card">
+    <div style="margin-bottom: 20px;">
+        <i class="fas fa-shield-alt fa-3x" style="background: -webkit-linear-gradient(45deg, #4361ee, #4cc9f0); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+    </div>
+    <h2 style="margin-bottom: 10px;">Welcome Back</h2>
+    <p style="color: var(--muted); margin-bottom: 30px;">Sign in to access the dashboard</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="flash-msg"><i class="fas fa-exclamation-circle"></i> {{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="/login">
+        <div style="text-align: left;">
+            <label><i class="fas fa-user"></i> Username</label>
+            <input type="text" name="username" placeholder="admin" required>
+        </div>
+
+        <div style="text-align: left;">
+            <label><i class="fas fa-lock"></i> Password</label>
+            <input type="password" name="password" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">
+            Sign In <i class="fas fa-arrow-right" style="margin-left: 5px;"></i>
+        </button>
+    </form>
+    
+    <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.7;">
+        Demo Creds: <b>admin</b> / <b>password123</b>
+    </p>
+</div>
+
+</body>
+</html>

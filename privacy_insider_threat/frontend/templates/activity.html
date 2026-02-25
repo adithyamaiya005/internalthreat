@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Submit Activity</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+{% extends "base.html" %}
+{% block content %}
+
+<div style="max-width: 600px; margin: auto;">
+    <div class="card">
+        <h2 style="text-align: center; margin-bottom: 20px;">Submit User Activity</h2>
+        
+        <form method="POST">
+            <label><i class="fas fa-user"></i> Username</label>
+            <input type="text" name="username" placeholder="e.g. Employee_ID" required>
+
+            <label><i class="fas fa-clock"></i> Login Hour (0–23)</label>
+            <input type="number" name="login_time" id="time" min="0" max="23" placeholder="e.g. 14" required oninput="previewRisk()">
+
+            <label><i class="fas fa-copy"></i> Files Accessed</label>
+            <input type="number" name="files" id="files" placeholder="Number of files" required oninput="previewRisk()">
+
+            <label><i class="fas fa-laptop"></i> Device Type</label>
+            <select name="device" id="device" onchange="previewRisk()">
+                <option>Office PC</option>
+                <option>Laptop</option>
+                <option>Mobile</option>
+            </select>
+
+            <div id="previewCard" style="background: rgba(0,0,0,0.03); padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 5px solid gray;">
+                <i class="fas fa-info-circle"></i> Predicted Risk: <span id="preview">Pending...</span>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%;">Submit Activity</button>
+        </form>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/activity.js') }}"></script>
+{% endblock %}
+
+
+
+</body>
+</html>

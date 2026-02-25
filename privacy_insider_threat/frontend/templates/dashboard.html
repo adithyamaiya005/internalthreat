@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+{% extends "base.html" %}
+{% block content %}
+
+<h2 style="margin-bottom: 20px;">Security Dashboard</h2>
+
+<div class="grid-3">
+    <div class="card stat-card high">
+        <div>
+            <h3>High Risk</h3>
+            <div class="stat-number">{{ high }}</div>
+        </div>
+        <i class="fas fa-exclamation-triangle fa-3x" style="opacity: 0.5"></i>
+    </div>
+    <div class="card stat-card medium">
+        <div>
+            <h3>Medium Risk</h3>
+            <div class="stat-number">{{ medium }}</div>
+        </div>
+        <i class="fas fa-exclamation-circle fa-3x" style="opacity: 0.5"></i>
+    </div>
+    <div class="card stat-card low">
+        <div>
+            <h3>Low Risk</h3>
+            <div class="stat-number">{{ low }}</div>
+        </div>
+        <i class="fas fa-check-circle fa-3x" style="opacity: 0.5"></i>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px;">
+    
+    <div class="card">
+        <h3>Recent Activity Log</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Time</th>
+                    <th>Files</th>
+                    <th>Device</th>
+                    <th>Risk Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in data %}
+                <tr>
+                    <td><i class="fas fa-user-circle"></i> {{ row.username }}</td>
+                    <td>{{ row.login_time }}:00</td>
+                    <td>{{ row.files }}</td>
+                    <td>{{ row.device }}</td>
+                    <td><span class="badge {{ row.risk|lower }}">{{ row.risk }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card" style="text-align: center;">
+        <h3>Threat Distribution</h3>
+        <canvas id="riskChart" 
+                data-high="{{ high }}" 
+                data-medium="{{ medium }}" 
+                data-low="{{ low }}">
+        </canvas>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% endblock %}
+</body>
+</html>
